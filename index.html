@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A responsive animal shelter adoption interest queue manager." />
+  <title>Animal Shelter | Adoption Interest Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" aria-live="polite"><div class="spinner"></div><p>Loading your queue…</p></div>
+  <header class="navbar">
+    <a class="brand" href="#top" aria-label="Animal Shelter home"><span class="brand-mark">♣</span><span>Animal Shelter</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="navMenu"><a class="active" href="#queue">▣ <span>Adoption Interest Queue</span></a><a href="#about">About</a><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><span>☼</span></button></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section"><div><p class="eyebrow">SHELTER OPERATIONS</p><h1>Adoption Interest Queue</h1><p>Manage and prioritize adoption interest requests</p></div><div class="today-stat" id="todayStat">Today <strong>0</strong> requests</div></section>
+    <section class="stats-grid section" aria-label="Queue statistics">
+      <article class="stat-card"><span class="stat-icon blue">▣</span><div><strong data-stat="total">0</strong><span>Total Requests</span></div></article>
+      <article class="stat-card"><span class="stat-icon amber">◷</span><div><strong data-stat="high">0</strong><span>High Priority</span></div></article>
+      <article class="stat-card"><span class="stat-icon green">♧</span><div><strong data-stat="medium">0</strong><span>Medium Priority</span></div></article>
+      <article class="stat-card"><span class="stat-icon violet">✓</span><div><strong data-stat="low">0</strong><span>Low Priority</span></div></article>
+    </section>
+
+    <div class="main-grid section">
+      <section class="card form-card" aria-labelledby="formTitle"><div class="card-title"><h2 id="formTitle">Add New Interest</h2><button class="text-button" id="clearDraft" type="button">Clear draft</button></div>
+        <form id="interestForm" novalidate>
+          <input type="hidden" id="editingId" />
+          <div class="fields-row">
+            <label>Applicant Name <em>*</em><input id="applicant" maxlength="60" autocomplete="name" placeholder="Enter full name" required /><small class="field-error"></small></label>
+            <label>Animal Interested In <em>*</em><select id="animal" required><option value="">Select animal</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Horse</option><option>Hamster</option></select><small class="field-error"></small></label>
+            <label>Phone Number <em>*</em><input id="phone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="Enter 10-digit number" required /><small class="field-error"></small></label>
+            <label>Priority <em>*</em><select id="priority" required><option value="">Select priority</option><option>High</option><option>Medium</option><option>Low</option></select><small class="field-error"></small></label>
+            <label>Status <select id="status"><option>New</option><option>Contacted</option><option>Completed</option></select></label>
+          </div>
+          <div class="notes-row"><label>Additional Notes <span>(Optional)</span><textarea id="notes" maxlength="300" placeholder="Any specific notes about the applicant…"></textarea><small class="counter"><span id="noteCount">0</span>/300</small></label><button class="primary-btn ripple" id="submitBtn" type="submit" disabled><span>＋</span> Add to Queue</button></div>
+        </form>
+      </section>
+      <aside class="card about-card" id="about"><h2>ⓘ &nbsp; About the Queue</h2><p>This queue helps us manage adoption interest requests. Higher priority requests will be processed first.</p><hr><h3>Priority Order</h3><ul class="priority-list"><li><i class="high-dot"></i><b>High</b> – Urgent cases</li><li><i class="medium-dot"></i><b>Medium</b> – Standard cases</li><li><i class="low-dot"></i><b>Low</b> – General inquiries</li></ul><hr><h3>Quick tips</h3><p class="tip">Use a unique 10-digit phone number for each applicant. Click a row's edit icon to update its status.</p></aside>
+    </div>
+
+    <section class="card queue-card section" id="queue" aria-labelledby="queueTitle"><div class="queue-top"><h2 id="queueTitle">Adoption Interest Queue</h2><div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search applicants…" aria-label="Search by applicant, animal, or phone" /></label><select id="priorityFilter" aria-label="Filter priority"><option value="All">All Priorities</option><option>High</option><option>Medium</option><option>Low</option></select><select id="statusFilter" aria-label="Filter status"><option value="All">All Statuses</option><option>New</option><option>Contacted</option><option>Completed</option></select><select id="sortSelect" aria-label="Sort queue"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="priority">High Priority First</option><option value="nameAsc">Applicant A–Z</option><option value="nameDesc">Applicant Z–A</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Applicant</th><th>Animal Interested In</th><th>Phone</th><th>Priority</th><th>Status</th><th>Date Added</th><th>Actions</th></tr></thead><tbody id="queueBody"></tbody></table><div class="empty-state" id="emptyState" hidden><div>♡</div><h3>No Adoption Requests Found</h3><p>Add an interest request to get started.</p></div></div><div class="table-footer"><span id="recordCount">0 requests</span><div class="pagination" id="pagination"></div></div>
+    </section>
+    <section class="analytics-section section"><article class="card activity-card"><h2>Recent Activity</h2><ul id="activityList"></ul></article><article class="card distribution-card"><h2>Priority Distribution</h2><canvas id="priorityChart" width="420" height="180" aria-label="Priority distribution chart" role="img"></canvas><div class="progress-labels" id="progressLabels"></div></article></section>
+  </main>
+  <footer><span>♣ &nbsp;Animal Shelter Management System</span><span>© 2026 Animal Shelter. All rights reserved.</span><span>Built with <b>♥</b> for our furry friends</span></footer>
+  <button class="fab" id="newButton" aria-label="Add new request" title="New request (Ctrl+N)">＋</button><button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <div class="modal-layer" id="modalLayer" aria-hidden="true"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><h2 id="modalTitle">Request details</h2><div id="modalContent"></div><div class="modal-actions" id="modalActions"></div></section></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <input type="file" id="importInput" accept="application/json" hidden />
+  <div class="utility-menu"><button id="exportCsv">Export CSV</button><button id="exportJson">Backup JSON</button><button id="importJson">Restore JSON</button><button id="printQueue">Print Queue</button></div>
+  <script src="script.js"></script>
+</body>
+</html>
